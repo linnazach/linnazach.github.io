@@ -3,7 +3,7 @@ layout: default
 ---
 
 <div style="text-align: center; padding: 40px 0;">
-  <h1 style="font-size: 3.5em; letter-spacing: 6px; margin-bottom: 5px;">LINA ZACHARAKI</h1>
+  <h1 style="font-size: 3.5em; letter-spacing: 6px; margin-bottom: 5px;">LINNA ZACHARAKI</h1>
   <h3 style="font-size: 1.5em; color: #555;">Computer Science meets Fashion Tech</h3>
 </div>
 
