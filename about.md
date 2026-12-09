@@ -36,13 +36,5 @@ layout: default
   <p style="text-align: center; margin-top: 40px;">
     <a href="https://www.linkedin.com/in/aliki-ioanna-zacharaki-94557b455" style="display: inline-block; padding: 10px 20px; border: 1px solid #000; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; transition: all 0.3s ease;">Find me on LinkedIn</a>
   </p>
-
-</div>w developer, a fashion designer, or just someone interested in the intersection of tech and style, I'd love to connect!
-  </p>
-
-  <p style="text-align: center; margin-top: 40px;">
-    <a href="https://www.linkedin.com/in/aliki-ioanna-zacharaki-94557b455" style="display: inline-block; padding: 10px 20px; border: 1px solid #000; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; transition: all 0.3s ease;">Find me on LinkedIn</a>
-  </p>
-
 </div>
 
