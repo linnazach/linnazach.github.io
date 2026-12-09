@@ -13,7 +13,7 @@ alt="Linna Zacharaki" style="width: 60%; height: 460px; object-fit: cover; margi
   </p>
 
   <p style="font-size: 2.0em;">
-    Hi, I'm <strong>Linna Zacharaki</strong>. I am a second-year Computer Science student with a deep-rooted passion for the fashion industry. While algorithms and haute couture might seem like opposite ends of the spectrum, I see them as the perfect match.
+    Hi, I'm <strong>Linna Zacharaki</strong>. I am a third-year Computer Science student with a deep-rooted passion for the fashion industry. While algorithms and haute couture might seem like opposite ends of the spectrum, I see them as the perfect match.
   </p>
 
   <p style="font-size: 2.0em;">
@@ -34,7 +34,7 @@ alt="Linna Zacharaki" style="width: 60%; height: 460px; object-fit: cover; margi
   </p>
 
   <p style="text-align: center; margin-top: 40px;">
-    <a href="https://linkedin.com/in/yourprofile" style="display: inline-block; padding: 10px 20px; border: 1px solid #000; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; transition: all 0.3s ease;">Find me on LinkedIn</a>
+    <a href="https://www.linkedin.com/in/aliki-ioanna-zacharaki-94557b455" style="display: inline-block; padding: 10px 20px; border: 1px solid #000; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; transition: all 0.3s ease;">Find me on LinkedIn</a>
   </p>
 
 </div>
