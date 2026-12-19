@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog | Linna Zacharaki</title>
+<meta name="description" content="Notes and essays by Linna Zacharaki on Fashion Tech, creative coding, and digital interfaces.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--paper:#faf1e7;--ink:#484b54;--mute:#7a7d86;--thread:#660000;
+--serif:"Times New Roman",Times,serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--serif);overflow-x:hidden}
+:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+
+/* Navigation */
+.site-nav{position:sticky;top:0;z-index:40;width:100%;background:var(--paper);
+border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 4vw}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(18px,4vw,56px)}
+.site-nav a{display:inline-block;color:#2b2d33;text-decoration:none;font:400 clamp(13px,1.4vw,18px)/1.2 var(--serif);
+letter-spacing:.2em;text-transform:uppercase;transition:transform .2s ease,color .2s ease}
+.site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current="page"]{color:var(--thread);transform:translateY(-1px)}
+
+/* Layout */
+.wrap{max-width:740px;margin:0 auto;padding:56px 24px 96px}
+.head{text-align:center;margin-bottom:48px}
+.head h1{margin:0 0 14px;color:#000;font:400 clamp(32px,5.5vw,58px)/1.06 var(--serif);
+letter-spacing:.12em;text-transform:uppercase}
+.head p{margin:0 auto;max-width:36em;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+
+/* Index list */
+.index{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+padding:18px 0;margin-bottom:64px;display:flex;flex-direction:column;gap:14px}
+.index-item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+text-decoration:none;color:inherit;transition:color .2s ease}
+.index-item:hover,.index-item:focus-visible{color:var(--thread)}
+.index-title{font-size:17px;letter-spacing:.04em}
+.index-meta{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+/* Articles */
+article.post{padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+article.post:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.post-meta{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.post h2{margin:0 0 22px;color:#000;font:400 clamp(26px,4vw,38px)/1.18 var(--serif);letter-spacing:.02em}
+.post p{margin:0 0 18px;font-size:18px;line-height:1.8;color:#2b2d33}
+.post blockquote{margin:28px 0;padding:6px 0 6px 22px;border-left:2px solid var(--thread);
+font-style:italic;font-size:19px;line-height:1.65;color:#000}
+.post-footer{margin-top:26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.post-footer a{color:var(--thread);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease}
+.post-footer a:hover,.post-footer a:focus-visible{border-color:var(--thread)}
+
+@media (max-width:700px){
+  .site-nav a{letter-spacing:.12em;font-size:13px}
+  .site-nav ul{gap:10px 20px}
+  .wrap{padding:40px 18px 72px}
+  .index-item{flex-direction:column;gap:4px}
+  .post p{font-size:17px}
+}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Coding Projects</a></li>
+    <li><a href="visuals.html">Visuals &amp; Styling</a></li>
+    <li><a href="blog.html" aria-current="page">Blog</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <header class="head">
+    <h1>Blog</h1>
+    <p>Short notes on creative coding, digital textiles, and the intersection of fashion retail and interface design.</p>
+  </header>
+
+  <nav class="index" aria-label="Articles">
+    <a class="index-item" href="#fabric-lab-notes">
+      <span class="index-title">01 — Why I Built Fabric Lab: Verlet Physics for Fashion Tech</span>
+      <span class="index-meta">Creative Coding · 2026</span>
+    </a>
+    <a class="index-item" href="#slow-fashion-ux">
+      <span class="index-title">02 — What Slow Fashion &amp; Storefront UX Taught Me About Digital Interfaces</span>
+      <span class="index-meta">Fashion &amp; UX · 2026</span>
+    </a>
+  </nav>
+
+  <article class="post" id="fabric-lab-notes">
+    <div class="post-meta">Essay 01 · Creative Coding · December 2026</div>
+    <h2>Why I Built Fabric Lab: Verlet Physics for Fashion Tech</h2>
+    <p>Most fashion websites treat garments as static photographs locked inside neat rectangles. As a computer science student drawn to styling and editorial design, I wanted to explore what happens when a piece of cloth inside a browser actually responds to touch, gravity, and movement.</p>
+    <p>Fabric Lab is a lightweight HTML5 canvas simulation built without external libraries. Instead of relying on a heavy 3D engine, it models a hanging textile as a grid of particles connected by distance constraints using Verlet integration. Each particle remembers only its current and previous position, which lets inertia and gentle motion emerge naturally from a few lines of math.</p>
+    <blockquote>The difference between silk, denim, and tulle is not a different algorithm—it is a different balance of weight, stiffness, and light.</blockquote>
+    <p>By adjusting solver iterations, shear and bend constraints, damping, and subtle shading based on how much each patch is compressed or tilted, the same underlying code shifts from fluid silk to structured denim to translucent tulle. Transitioning my portfolio to clean, static HTML and vanilla CSS also reminded me how rewarding it is to build fast, minimal pages where the visual concept and the code stay completely aligned.</p>
+    <div class="post-footer">Explore the live piece: <a href="fabric-lab.html">Open Fabric Lab</a></div>
+  </article>
+
+  <article class="post" id="slow-fashion-ux">
+    <div class="post-meta">Essay 02 · Fashion &amp; UX · December 2026</div>
+    <h2>What Slow Fashion &amp; Storefront UX Taught Me About Digital Interfaces</h2>
+    <p>Working solo in an independent boutique focused on sustainable Greek designers changed how I think about user experience. In a physical store, people rarely read instructions—they read spacing, lighting, texture, and visual rhythm. If a rack is overcrowded, visitors step back. If a window display is intentional, they stop without knowing why.</p>
+    <p>Designing a digital portfolio follows the exact same logic. When I rebuilt this site, I stripped away unnecessary clutter in favour of generous margins, a restrained palette of off-white, charcoal, and deep burgundy, and classic serif typography. Every link, image card, and project page should feel like turning a page in a print magazine rather than navigating a crowded dashboard.</p>
+    <blockquote>Good styling and good UX share the same rule: remove anything that competes with the main silhouette.</blockquote>
+    <p>Whether I am putting together an outfit, arranging a physical display, or writing HTML and CSS from scratch, the goal stays consistent: clarity, warmth, and quiet confidence. Technology does not need to look loud to feel modern—sometimes the most interesting digital spaces borrow their pacing from the physical world.</p>
+    <div class="post-footer">Back to <a href="visuals.html">Visuals &amp; Styling</a> or <a href="projects.html">Coding Projects</a></div>
+  </article>
+</main>
+</body>
+</html>
