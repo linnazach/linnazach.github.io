@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fabric Lab — Linna Zacharaki</title>
+<meta name="description" content="Interactive cloth simulation by Linna Zacharaki — Computer Science meets Fashion Tech.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--paper:#faf1e7;--ink:#484b54;--mute:#7a7d86;--thread:#660000;
+--serif:"Times New Roman",Times,serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--serif);overflow-x:hidden}
+:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0;margin-top:18px;font-size:14px}
+.mast b{font:400 20px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:#000}
+.mast a{color:#2b2d33;text-decoration:none;letter-spacing:.18em;text-transform:uppercase;transition:color .2s ease}
+.mast a:hover,.mast a:focus-visible{color:var(--thread)}
+h1{font:400 clamp(44px,9vw,118px)/.94 var(--serif);letter-spacing:.04em;text-transform:uppercase;
+color:#000;margin:clamp(28px,5vw,60px) 0 14px}
+.lede{max-width:42em;margin:0 0 26px;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;margin-bottom:18px}
+.grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grp>span,.grp>label{font-size:13px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase;margin-right:4px}
+.pill{font:400 13px/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;
+background:none;color:#2b2d33;border:1px solid var(--ink);padding:8px 16px;cursor:pointer;
+transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.pill:hover,.pill:focus-visible{color:var(--thread);border-color:var(--thread)}
+.pill[aria-pressed="true"]{background:var(--thread);border-color:var(--thread);color:var(--paper)}
+.sw{width:28px;height:28px;border:1px solid var(--ink);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--thread);outline-offset:3px}
+input[type=range]{accent-color:var(--thread);width:130px;cursor:pointer}
+.stage{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:28px;background:color-mix(in srgb,var(--paper) 88%,#000 12%)}
+canvas{display:block;width:100%;height:clamp(440px,74vh,780px);touch-action:pan-y;cursor:grab}
+.notes{max-width:52em;color:var(--mute);font-size:15px;padding-bottom:64px;display:grid;gap:18px}
+.note{margin:0}
+.summary{border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding-top:16px}
+.summary h2{margin:0 0 8px;color:#000;font:400 14px/1.3 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.summary p{margin:0;line-height:1.7}
+@media (max-width:700px){
+  .mast{flex-direction:column;align-items:flex-start;gap:8px}
+  .pill{padding:7px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><b>Linna Zacharaki</b><a href="index.html">Back to portfolio</a></header>
+<h1>Fabric Lab</h1>
+<p class="lede">Move your cursor through the cloth, or press and drag to pull it. Pick a material and the same code behaves like silk, denim or tulle.</p>
+<div class="bar">
+  <div class="grp" id="fabs" role="group" aria-label="Material"><span>Material</span>
+    <button class="pill" data-f="silk" aria-pressed="true">Silk</button>
+    <button class="pill" data-f="denim" aria-pressed="false">Denim</button>
+    <button class="pill" data-f="tulle" aria-pressed="false">Tulle</button></div>
+  <div class="grp" id="cols" role="group" aria-label="Colour"><span>Colour</span>
+    <button class="sw" data-c="102,0,0" style="background:#660000" aria-label="Burgundy" aria-pressed="true"></button>
+    <button class="sw" data-c="43,47,58" style="background:#2b2f3a" aria-label="Charcoal" aria-pressed="false"></button>
+    <button class="sw" data-c="201,196,196" style="background:#c9c4c4" aria-label="Stone" aria-pressed="false"></button>
+    <button class="sw" data-c="111,138,98" style="background:#6f8a62" aria-label="Moss" aria-pressed="false"></button>
+    <button class="sw" data-c="241,237,228" style="background:#f1ede4" aria-label="Ivory" aria-pressed="false"></button></div>
+  <div class="grp"><label for="wind">Wind</label><input id="wind" type="range" min="0" max="1" step=".05" value=".4"></div>
+  <button class="pill" id="re" aria-pressed="false">Re-hang</button>
+</div>
+<div class="stage"><canvas id="cv" role="img" aria-label="A piece of fabric hanging from a rail that moves when you touch it"></canvas></div>
+<div class="notes">
+  <p class="note">Every point of the fabric is a particle joined to its neighbours by springs. Each frame the code moves the particles with gravity and wind, then pulls the springs back to their length (Verlet integration). Folds are shaded by how much each patch of cloth is squeezed or tilted.</p>
+  <section class="summary" aria-label="Technical summary">
+    <h2>How It Works</h2>
+    <p>Fabric Lab simulates cloth in real time on an HTML5 canvas without external libraries using Verlet integration. A grid of particles stores current and previous coordinates so inertia emerges naturally, while pinned top points anchor the textile to the rail. Material presets (silk, denim, tulle) tune gravity, damping, solver iterations, shear and bend constraints, opacity, sheen, and weave. Each frame applies sinusoidal wind gusts and pointer forces, runs iterative distance constraints to preserve fabric structure, and shades quads from local tilt and compression to render folds.</p>
+  </section>
+</div>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FAB={
+ silk:{g:.2,damp:.987,it:5,shear:.12,bend:0,wind:1,mouse:1,fill:1,sheen:.35,weave:0},
+ denim:{g:.42,damp:.972,it:9,shear:.8,bend:.3,wind:.2,mouse:.5,fill:1,sheen:0,weave:1},
+ tulle:{g:.1,damp:.992,it:4,shear:.08,bend:0,wind:1.7,mouse:1.3,fill:.35,sheen:0,weave:0}
+};
+var fab='silk',col=[102,0,0],wind=.4,W,H,cols,rows,sx,X,Y,PX,PY,pin,A,B,R,K,ink='#484b54';
+var m={x:-999,y:-999,vx:0,vy:0,g:-1},active=0,t=0;
+function readInk(){ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#484b54'}
+function build(){
+ var r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ var small=W<560;cols=small?18:30;var cw=W*(small?.9:.74);sx=cw/(cols-1);
+ rows=Math.max(8,Math.min(30,Math.floor(H*.8/sx)+1));
+ var n=cols*rows;X=new Float32Array(n);Y=new Float32Array(n);PX=new Float32Array(n);PY=new Float32Array(n);pin=new Uint8Array(n);
+ var left=(W-cw)/2,top=H*.1,step=small?5:7,mid=(cols-1)/2;
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+  var k=j*cols+i,p=j===0&&(i%step===0||i===cols-1);
+  X[k]=p?W/2+(i-mid)*sx*.86:left+i*sx;Y[k]=top+j*sx;PX[k]=X[k];PY[k]=Y[k];pin[k]=p?1:0;
+ }
+ cons();readInk();
+ if(reduce){for(var s=0;s<400;s++)step_(0)}
+}
+function cons(){
+ var f=FAB[fab];A=[];B=[];R=[];K=[];
+ function add(i,j,di,dj,k){var i2=i+di,j2=j+dj;if(i2<0||i2>=cols||j2<0||j2>=rows)return;A.push(j*cols+i);B.push(j2*cols+i2);R.push(sx*Math.hypot(di,dj));K.push(k)}
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+  add(i,j,1,0,1);add(i,j,0,1,1);
+  if(f.shear){add(i,j,1,1,f.shear);add(i,j,1,-1,f.shear)}
+  if(f.bend){add(i,j,2,0,f.bend);add(i,j,0,2,f.bend)}
+ }
+}
+function step_(w){
+ var f=FAB[fab],n=X.length,k;t+=.016;
+ for(k=0;k<n;k++){if(pin[k])continue;
+  var vx=(X[k]-PX[k])*f.damp,vy=(Y[k]-PY[k])*f.damp;PX[k]=X[k];PY[k]=Y[k];
+  var gust=(Math.sin(t*1.3+Y[k]*.008+X[k]*.003)+Math.sin(t*.7+X[k]*.01)*.6+1)*.5;
+  X[k]+=vx+w*f.wind*gust*.3;Y[k]+=vy+f.g;
+ }
+ if(m.x>-900){var Rr=80;for(k=0;k<n;k++){if(pin[k])continue;var dx=X[k]-m.x,dy=Y[k]-m.y,d2=dx*dx+dy*dy;
+  if(d2<Rr*Rr){var q=1-Math.sqrt(d2)/Rr;X[k]+=m.vx*q*f.mouse*.5;Y[k]+=m.vy*q*f.mouse*.5}}
+  m.vx*=.85;m.vy*=.85}
+ for(var it=0;it<f.it;it++){
+  for(var c=0;c<A.length;c++){
+   var a=A[c],b=B[c];if(pin[a]&&pin[b])continue;
+   var ex=X[b]-X[a],ey=Y[b]-Y[a],d=Math.hypot(ex,ey)||1e-6,s=(d-R[c])/d*K[c];
+   var ma=pin[a]?0:(pin[b]?1:.5),mb=pin[b]?0:(pin[a]?1:.5);
+   X[a]+=ex*s*ma;Y[a]+=ey*s*ma;X[b]-=ex*s*mb;Y[b]-=ey*s*mb;
+  }
+  if(m.g>=0){X[m.g]=m.x;Y[m.g]=m.y}
+ }
+ for(k=0;k<n;k++){if(X[k]<0)X[k]=0;else if(X[k]>W)X[k]=W;if(Y[k]>H-2)Y[k]=H-2}
+}
+function draw(){
+ var f=FAB[fab];ctx.clearRect(0,0,W,H);ctx.lineWidth=.6;ctx.lineJoin='round';
+ for(var j=0;j<rows-1;j++)for(var i=0;i<cols-1;i++){
+  var a=j*cols+i,b=a+1,c=a+cols,d=c+1;
+  var hl=(Math.hypot(X[b]-X[a],Y[b]-Y[a])+Math.hypot(X[d]-X[c],Y[d]-Y[c]))/(2*sx);
+  var tilt=((Y[b]-Y[a])+(Y[d]-Y[c]))/(2*sx),comp=Math.max(0,1-hl);
+  var br=1+tilt*.38-comp*1.1;
+  if(f.sheen)br+=f.sheen*Math.exp(-((tilt-.12)*(tilt-.12))/.025);
+  if(f.weave&&((i+j)&1))br*=.94;
+  br=Math.max(.35,Math.min(1.45,br));
+  var o=(br-1)*45,r=Math.max(0,Math.min(255,col[0]*br+o)),g=Math.max(0,Math.min(255,col[1]*br+o)),bl=Math.max(0,Math.min(255,col[2]*br+o));
+  var rgb=(r|0)+','+(g|0)+','+(bl|0);
+  ctx.fillStyle='rgba('+rgb+','+f.fill+')';ctx.strokeStyle='rgba('+rgb+','+(f.fill<1?.55:1)+')';
+  ctx.beginPath();ctx.moveTo(X[a],Y[a]);ctx.lineTo(X[b],Y[b]);ctx.lineTo(X[d],Y[d]);ctx.lineTo(X[c],Y[c]);ctx.closePath();ctx.fill();ctx.stroke();
+ }
+ ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W*.08,Y[0]-6);ctx.lineTo(W*.92,Y[0]-6);ctx.stroke();
+ for(var i2=0;i2<cols;i2++){if(pin[i2]){ctx.beginPath();ctx.arc(X[i2],Y[i2]-6,3.5,0,6.283);ctx.fill()}}
+}
+function loop(){
+ if(!reduce||active>0){step_(reduce?0:wind);active--}
+ draw();requestAnimationFrame(loop);
+}
+function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener('pointermove',function(e){
+ var p=pos(e);m.vx=m.x>-900?Math.max(-40,Math.min(40,p.x-m.x)):0;m.vy=m.x>-900?Math.max(-40,Math.min(40,p.y-m.y)):0;
+ m.x=p.x;m.y=p.y;active=150;
+});
+cv.addEventListener('pointerdown',function(e){
+ var p=pos(e),best=-1,bd=100*100;m.x=p.x;m.y=p.y;
+ for(var k=0;k<X.length;k++){if(pin[k])continue;var dx=X[k]-p.x,dy=Y[k]-p.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=k}}
+ m.g=best;active=150;cv.style.cursor='grabbing';
+ if(best>=0){try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+});
+function release(){m.g=-1;cv.style.cursor='grab'}
+cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
+cv.addEventListener('pointerleave',function(){if(m.g<0)m.x=-999});
+function pick(group,attr,fn){
+ document.getElementById(group).addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  fn(b.getAttribute(attr));active=150;
+ });
+}
+pick('fabs','data-f',function(v){fab=v;cons()});
+pick('cols','data-c',function(v){col=v.split(',').map(Number)});
+document.getElementById('wind').addEventListener('input',function(){wind=+this.value;active=150});
+document.getElementById('re').addEventListener('click',function(){build();active=150});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();active=150},150)});
+build();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
