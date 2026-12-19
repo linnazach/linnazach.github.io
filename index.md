@@ -11,8 +11,7 @@ layout: default
   <a href="/">Home</a>
   <a href="/about">About</a>
   <a href="/projects">Coding Projects</a>
-  <a href="/designs">3D Designs</a>
-  <a href="/posts">Blog</a>
+  <a href="/designs">Visuals & Styling</a>
 </nav>
 
 <div class="grid-container">
@@ -24,7 +23,7 @@ layout: default
 
   <a href="/designs" class="grid-item">
     <img src="https://github.com/user-attachments/assets/c064d3cd-53c3-4734-b480-833bf0f5fde0" alt="3D">
-    <span>3D Designs</span>
+    <span>Visuals & Styling</span>
   </a>
 
   <a href="/posts" class="grid-item">
