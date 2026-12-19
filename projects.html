@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coding Projects | Linna Zacharaki</title>
+<meta name="description" content="Coding projects by Linna Zacharaki — Computer Science meets Fashion Tech.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--paper:#faf1e7;--ink:#484b54;--mute:#7a7d86;--thread:#660000;
+--serif:"Times New Roman",Times,serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--serif);overflow-x:hidden}
+:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+
+.site-nav{position:sticky;top:0;z-index:40;width:100%;background:var(--paper);
+border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 4vw}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(18px,4vw,56px)}
+.site-nav a{display:inline-block;color:#2b2d33;text-decoration:none;font:400 clamp(13px,1.4vw,18px)/1.2 var(--serif);
+letter-spacing:.2em;text-transform:uppercase;transition:transform .2s ease,color .2s ease}
+.site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current="page"]{color:var(--thread);transform:translateY(-1px)}
+
+.wrap{max-width:1060px;margin:0 auto;padding:56px 24px 88px}
+.head{text-align:center;margin-bottom:52px}
+.head h1{margin:0 0 14px;color:#000;font:400 clamp(32px,5.5vw,60px)/1.06 var(--serif);
+letter-spacing:.12em;text-transform:uppercase}
+.head p{margin:0 auto;max-width:38em;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.card{display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);
+padding:26px 24px;background:var(--paper);transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--thread);transform:translateY(-2px)}
+.meta{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.card h2{margin:0 0 12px;color:#000;font:400 26px/1.2 var(--serif);letter-spacing:.06em;text-transform:uppercase}
+.card p{margin:0 0 22px;color:var(--ink);font-size:16px;line-height:1.65;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:4px 9px}
+.cta{align-self:flex-start;display:inline-block;padding:10px 20px;border:1px solid var(--ink);
+color:#000;text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:12px;
+transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.cta:hover,.cta:focus-visible{background:var(--thread);border-color:var(--thread);color:var(--paper)}
+.card.soon{border-style:dashed;opacity:.72}
+.card.soon:hover{border-color:var(--ink);transform:none}
+
+@media (max-width:700px){
+  .site-nav a{letter-spacing:.12em;font-size:13px}
+  .site-nav ul{gap:10px 20px}
+  .wrap{padding:40px 20px 64px}
+}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html" aria-current="page">Coding Projects</a></li>
+    <li><a href="visuals.html">Visuals &amp; Styling</a></li>
+    <li><a href="posts">Blog</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <header class="head">
+    <h1>Coding Projects</h1>
+    <p>Interactive experiments, software engineering coursework, and digital prototypes bridging Computer Science and Fashion Tech.</p>
+  </header>
+
+  <section class="grid" aria-label="Project list">
+    <article class="card">
+      <div class="meta">Creative Coding · Interactive</div>
+      <h2>Fabric Lab</h2>
+      <p>An interactive cloth simulation using Verlet integration. Move your cursor or drag to pull the fabric, switch between silk, denim, and tulle, and adjust colour and wind in real time.</p>
+      <div class="tags">
+        <span class="tag">HTML Canvas</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Physics</span>
+      </div>
+      <a class="cta" href="fabric-lab.html">Open Project</a>
+    </article>
+
+    <article class="card soon">
+      <div class="meta">Coursework · Coming Soon</div>
+      <h2>Next Project</h2>
+      <p>Space reserved for upcoming university projects in algorithms, web development, UI/UX, or 3D fashion technology.</p>
+      <div class="tags">
+        <span class="tag">CS</span>
+        <span class="tag">In Progress</span>
+      </div>
+    </article>
+
+    <article class="card soon">
+      <div class="meta">Prototype · Coming Soon</div>
+      <h2>Next Experiment</h2>
+      <p>Space reserved for future Fashion Tech prototypes and digital garment studies.</p>
+      <div class="tags">
+        <span class="tag">Fashion Tech</span>
+        <span class="tag">Planned</span>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>
