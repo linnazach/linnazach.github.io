@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Me | Linna Zacharaki</title>
+<meta name="description" content="About Linna Zacharaki — Computer Science meets Fashion Tech.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--paper:#faf1e7;--ink:#484b54;--mute:#7a7d86;--thread:#660000;
+--serif:"Times New Roman",Times,serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--serif);overflow-x:hidden}
+:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+
+/* thin thread that follows the scroll */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:2px;z-index:60;
+background:var(--thread);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+.site-nav{position:sticky;top:0;z-index:40;width:100%;background:var(--paper);
+border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 4vw}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(18px,4vw,56px)}
+.site-nav a{display:inline-block;color:#2b2d33;text-decoration:none;font:400 clamp(13px,1.4vw,18px)/1.2 var(--serif);
+letter-spacing:.2em;text-transform:uppercase;transition:transform .2s ease,color .2s ease}
+.site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current="page"]{color:var(--thread);transform:translateY(-1px)}
+
+.about-wrap{max-width:780px;margin:0 auto;padding:56px 24px 96px}
+.about-wrap h1{margin:0 0 36px;color:#000;font:400 clamp(30px,5.5vw,56px)/1.08 var(--serif);
+letter-spacing:.14em;text-transform:uppercase;text-align:center}
+
+.portrait{width:min(55%,360px);margin:0 auto 44px;will-change:transform}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;
+border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);transition:border-color .3s ease}
+.portrait:hover img{border-color:var(--thread)}
+
+.about-wrap p{margin:0 0 22px;font-size:clamp(17px,1.45vw,20px)}
+.about-wrap h2{position:relative;margin:56px 0 18px;padding-bottom:8px;color:#000;font:400 clamp(18px,2vw,24px)/1.3 var(--serif);
+letter-spacing:.18em;text-transform:uppercase}
+.about-wrap h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+background:color-mix(in srgb,var(--ink) 40%,transparent)}
+
+/* slow ticker between sections */
+.ticker{position:relative;left:50%;width:100vw;margin:54px 0 0 -50vw;overflow:hidden;
+border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);
+padding:12px 0}
+.ticker-track{display:flex;width:max-content;animation:slide 36s linear infinite}
+.ticker span{flex:none;padding-right:3.2em;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.contact a{display:inline-block;padding:12px 26px;border:1px solid var(--ink);color:#000;text-decoration:none;
+font-size:14px;letter-spacing:.14em;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.contact a.upper{text-transform:uppercase;letter-spacing:.2em}
+.contact a:hover,.contact a:focus-visible{background:var(--thread);border-color:var(--thread);color:var(--paper);transform:translateY(-2px)}
+
+/* entrance on load */
+.js .about-wrap h1{opacity:0;animation:title 1.2s cubic-bezier(.22,.61,.36,1) .1s forwards}
+@keyframes title{from{opacity:0;letter-spacing:.3em}to{opacity:1;letter-spacing:.14em}}
+.js .portrait img{clip-path:inset(0 0 100% 0);animation:wipe 1.3s cubic-bezier(.65,0,.2,1) .45s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+
+/* reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .about-wrap h2::after{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.65,0,.2,1) .25s}
+.js .about-wrap h2.in::after{transform:scaleX(1)}
+
+@media (max-width:700px){
+  .site-nav a{letter-spacing:.12em;font-size:13px}
+  .site-nav ul{gap:10px 20px}
+  .about-wrap{padding:40px 20px 72px}
+  .contact a{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .about-wrap h1,.js .portrait img{animation:none;opacity:1;clip-path:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .js .about-wrap h2::after{transform:none;transition:none}
+  .ticker-track{animation:none}
+  .portrait{transform:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about.html" aria-current="page">About</a></li>
+    <li><a href="/projects">Coding Projects</a></li>
+    <li><a href="/visuals.html">Visuals &amp; Styling</a></li>
+    <li><a href="/posts">Blog</a></li>
+  </ul>
+</nav>
+
+<main class="about-wrap">
+  <h1>About Me</h1>
+
+  <div class="portrait" id="portrait">
+    <img src="IMG_9209.png" alt="Linna Zacharaki">
+  </div>
+
+  <p class="reveal">
+    I’m <strong>Linna Zacharaki</strong>, a third-year Computer Science student in Thessaloniki. I grew up in Heraklion.
+  </p>
+
+  <p class="reveal">
+    I have been drawn to fashion since I was a child, although for a long time I did not know which area of the field I wanted to work in. Computer Science interested me, so I chose to study it. Today, my goal is to combine the two and work at the intersection of fashion and technology.
+  </p>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="track">
+      <span>Computer Science</span><span>Fashion Tech</span><span>Computer Science</span><span>Fashion Tech</span>
+      <span>Computer Science</span><span>Fashion Tech</span><span>Computer Science</span><span>Fashion Tech</span>
+    </div>
+  </div>
+
+  <p class="reveal" style="margin-top:54px">
+    This website is where I experiment with projects, mainly to learn new skills. So far I have explored interactive web development and rule-based recommendation systems, and I will keep adding to it as I learn.
+  </p>
+
+  <h2 class="reveal">Contact</h2>
+  <p class="reveal">
+    If you work in technology, fashion, or somewhere in between, I would be glad to connect.
+  </p>
+
+  <div class="contact reveal">
+    <a href="mailto:your.email@example.com">your.email@example.com</a>
+    <a class="upper" href="https://www.linkedin.com/in/aliki-ioanna-zacharaki-94557b455" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar=document.getElementById('progress'),portrait=document.getElementById('portrait'),ticking=false;
+
+  function frame(){
+    var h=document.documentElement.scrollHeight-innerHeight,y=scrollY;
+    bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+    if(!reduce)portrait.style.transform='translateY('+Math.min(y*0.08,40)+'px)';
+    ticking=false;
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.2});
+    items.forEach(function(el){io.observe(el)});
+  }else{items.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
